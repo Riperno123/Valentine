@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+        .center-message {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff69b4;
+            animation: pulse 2s infinite;
+            margin-bottom: 30px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .messages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            width: 100%;
+        }
+        .message-btn {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .message-btn:hover {
+            background: #ff69b4;
+            transform: scale(1.05);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            color: #ff1493;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 1.5em;
+        }
+        .heart, .balloon {
+            position: absolute;
+            animation: float 10s infinite linear;
+        }
+        .heart {
+            color: #ff0000;
+            font-size: 2em;
+        }
+        .balloon {
+            color: #ff69b4;
+            font-size: 1.5em;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        .secret-btn {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+        .secret-btn:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts and balloons -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="balloon" style="left: 20%; animation-delay: 1s;">🎈</div>
+    <div class="heart" style="left: 30%; animation-delay: 2s;">❤️</div>
+    <div class="balloon" style="left: 40%; animation-delay: 3s;">🎈</div>
+    <div class="heart" style="left: 50%; animation-delay: 4s;">❤️</div>
+    <div class="balloon" style="left: 60%; animation-delay: 5s;">🎈</div>
+    <div class="heart" style="left: 70%; animation-delay: 6s;">❤️</div>
+    <div class="balloon" style="left: 80%; animation-delay: 7s;">🎈</div>
+    <div class="heart" style="left: 90%; animation-delay: 8s;">❤️</div>
+
+    <div class="container">
+        <div class="center-message">
+            Happy Valentine's Day Babe I Lovee Youu❤️
+        </div>
+        <div class="messages">
+            <button class="message-btn" onclick="openModal(1)">Message 1: A Love That Lasts</button>
+            <button class="message-btn" onclick="openModal(2)">Message 2: Heartfelt Whispers</button>
+            <button class="message-btn" onclick="openModal(3)">Message 3: Eternal Flame</button>
+            <button class="message-btn" onclick="openModal(4)">Message 4: Sweet Dreams</button>
+            <button class="message-btn" onclick="openModal(5)">Message 5: Forever Yours</button>
+            <button class="message-btn" onclick="openModal(6)">Message 6: Passionate Kiss</button>
+            <button class="message-btn" onclick="openModal(7)">Message 7: Gentle Touch</button>
+            <button class="message-btn" onclick="openModal(8)">Message 8: Starry Nights</button>
+            <button class="message-btn" onclick="openModal(9)">Message 9: Soulmates</button>
+            <button class="message-btn" onclick="openModal(10)">Message 10: Unending Joy</button>
+            <button class="message-btn" onclick="openModal(11)">Message 11: Tender Moments</button>
+            <button class="message-btn" onclick="openModal(12)">Message 12: Love's Promise</button>
+        </div>
+    </div>
+
+    <!-- Modals for messages -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(1)">&times;</span>
+            <h2>A Love That Lasts</h2>
+            <p>In your eyes, I see my world,<br>A love that lasts, forever unfurled.<br>With every beat, my heart sings your name,<br>Together we'll dance in love's eternal flame.</p>
+        </div>
+    </div>
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(2)">&times;</span>
+            <h2>Heartfelt Whispers</h2>
+            <p>Your smile lights up my darkest days,<br>Whispers of love in a thousand ways.<br>Hold me close, let our souls entwine,<br>In this moment, you're forever mine.</p>
+        </div>
+    </div>
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(3)">&times;</span>
+            <h2>Eternal Flame</h2>
+            <p>Like a flame that never dies,<br>Our love reaches for the skies.<br>Through storms and calm, we'll stand as one,<br>Eternal flame, forever begun.</p>
+        </div>
+    </div>
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(4)">&times;</span>
+            <h2>Sweet Dreams</h2>
+            <p>In my dreams, you're always near,<br>Sweet as honey, crystal clear.<br>Wake with you, my heart's delight,<br>Love's sweet dreams, every night.</p>
+        </div>
+    </div>
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(5)">&times;</span>
+            <h2>Forever Yours</h2>
+            <p>Hand in hand, we'll walk through time,<br>Forever yours, in heart and rhyme.<br>No distance can break what we share,<br>Love's sweet bond, beyond compare.</p>
+        </div>
+    </div>
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(6)">&times;</span>
+            <h2>Passionate Kiss</h2>
+            <p>Your lips on mine, a passionate fire,<br>Igniting desires, lifting us higher.<br>In every kiss, our love's true art,<br>Forever entwined, never apart.</p>
+        </div>
+    </div>
+    <div id="modal7" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(7)">&times;</span>
+            <h2>Gentle Touch</h2>
+            <p>Your gentle touch, like a summer breeze,<br>Brings me peace, puts my soul at ease.<br>In your arms, I find my home,<br>Love's gentle touch, never alone.</p>
+        </div>
+    </div>
+    <div id="modal8" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(8)">&times;</span>
+            <h2>Starry Nights</h2>
+            <p>Under starry nights, we gaze above,<br>Whispering secrets of eternal love.<br>Hand in hand, we'll chase the stars,<br>Love's starry nights, healing all scars.</p>
+        </div>
+    </div>
+    <div id="modal9" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(9)">&times;</span>
+            <h2>Soulmates</h2>
+            <p>Soulmates found in a crowded world,<br>Two hearts beating, perfectly swirled.<br>Together we'll write our story's end,<br>Love's soulmates, my dearest friend.</p>
+        </div>
+    </div>
+    <div id="modal10" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(10)">&times;</span>
+            <h2>Unending Joy</h2>
+            <p>With you, joy knows no end,<br>Laughter and love, around every bend.<br>In your eyes, happiness gleams,<br>Love's unending joy, fulfilling dreams.</p>
+        </div>
+    </div>
+    <div id="modal11" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(11)">&times;</span>
+            <h2>Tender Moments</h2>
+            <p>Tender moments, shared in quiet bliss,<br>A stolen glance, a loving kiss.<br>In these times, our love grows strong,<br>Tender moments, where we belong.</p>
+        </div>
+    </div>
+    <div id="modal12" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(12)">&times;</span>
+            <h2>Love's Promise</h2>
+            <p>I promise you, through thick and thin,<br>My love for you will never dim.<br>With every breath, I'll hold you near,<br>Love's promise, crystal clear.</p>
+        </div>
+    </div>
+
+    <!-- Hidden secret modal -->
+    <div id="modalsecret" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('secret')">&times;</span>
+            <h2>Special Message Just for You</h2>
+            <p>Volim te više od svega na svetu, moj jedini.</p>
+        </div>
+    </div>
+
+    <!-- Secret button -->
+    <button class="secret-btn" onclick="openModal('secret')">Secret</button>
+
+    <script>
+        function openModal(id) {
+            document.getElementById('modal' + id).style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById('modal' + id).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
